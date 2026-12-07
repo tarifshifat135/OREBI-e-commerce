@@ -1,66 +1,51 @@
 import React from 'react'
+import { Link, Outlet, useLocation } from 'react-router'
 import Container from '../common/Container'
-import { Link, Outlet } from 'react-router'
+import BreadCrumb from '../common/BreadCrumb'
 
-
-const data = [
-    {
-        id: 1,
-        label: "Dashboard",
-        url: "/dashboard"
-    },
-    {
-        id: 2,
-        label: "Others",
-        url: "/others"
-    },
-    {
-        id: 3,
-        label:"Downloads",
-        url: "/downloads"
-    },
-    {
-        id: 4,
-        label: "Address",
-        url: "/address"
-    },
-    {
-        id: 5,
-        label: "Account Details",
-        url: "/account-details"
-    },
-    {
-        id: 6,
-        label: "Logout",
-        url: "/logout"
-    },
-    {
-
-    }
+const accountLinks = [
+  { label: 'Dashboard', url: '/my-account' },
+  { label: 'Others', url: '/my-account/others' },
+  { label: 'Downloads', url: '/my-account/downloads' },
+  { label: 'Addresses', url: '/my-account/addresses' },
+  { label: 'Account details', url: '/my-account/account-details' },
+  { label: 'Logout', url: '/login' },
 ]
 
-
 const MyAccountLayouts = () => {
+  const { pathname } = useLocation()
+
   return (
-    <div>
-        <Container>
-            <div className='grd grid-cols-[232px_auto] gap-10'>
-               <div className='h-20'>
-                   <ul>
-                    {data.map((item, index)=>(
-                        <li key={index}>
-                            <Link to={item.url}>{item.label}</Link> 
-                        </li>
-                    ))
-                    }
-                   </ul>
-               </div>
-               <div className=''>
-                    <Outlet/>
-               </div>
-            </div>
-        </Container>
-    </div>
+    <section className='min-h-0 pt-24 pb-31 md:min-h-[850px] md:pt-24'>
+      <Container className='px-4 sm:px-6 lg:px-8'>
+        <BreadCrumb label="My Account" rootUrl="/" rootLabel="Home" />
+
+        <div className='mt-16 grid grid-cols-1 gap-10 md:mt-28 md:grid-cols-[232px_minmax(0,1fr)] md:gap-10'>
+          <nav aria-label='My account'>
+            <ul>
+              {accountLinks.map(({ label, url }) => {
+                const active = pathname === url
+                return (
+                  <li key={label} className='border-b border-[#F0F0F0]'>
+                    <Link
+                      to={url}
+                      aria-current={active ? 'page' : undefined}
+                      className={`block py-3 text-sm ${active ? 'font-bold text-black1' : 'font-normal text-grey1 hover:text-black1'}`}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+
+          <div className='min-w-0'>
+            <Outlet />
+          </div>
+        </div>
+      </Container>
+    </section>
   )
 }
 

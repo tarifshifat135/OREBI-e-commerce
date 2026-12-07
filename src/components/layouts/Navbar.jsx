@@ -48,7 +48,9 @@ console.log(searchValue)
                         </div>
                         <div className='flex gap-10 items-center'>
                             <div className='flex items-center gap-2'>
-                                <FaUser />
+                                <Link to="/my-account" aria-label="My account" className="flex items-center">
+                                    <FaUser />
+                                </Link>
                                 <FaCaretDown />
                             </div>
                             <FaShoppingCart />

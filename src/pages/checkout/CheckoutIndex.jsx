@@ -84,30 +84,8 @@ const CheckoutIndex = () => {
 
           <Line className='mt-12 mb-12' />
           <SectionHeading text='Your Order' />
-        {/* -----------Table----------- */}
-          <table className='mt-8 w-full max-w-[640px] border-collapse text-sm text-grey1'>
-            <thead>
-              <tr>
-                <th className='border border-linebg px-4 py-3 text-left font-medium text-black1'>Product</th>
-                <th className='border border-linebg px-4 py-3 text-left font-medium text-black1'>Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className='border border-linebg px-4 py-3'>Product name × 1</td>
-                <td className='border border-linebg px-4 py-3'>389.99 $</td>
-              </tr>
-              <tr>
-                <th className='border border-linebg px-4 py-3 text-left font-medium text-black1'>Subtotal</th>
-                <td className='border border-linebg px-4 py-3'>389.99 $</td>
-              </tr>
-              <tr>
-                <th className='border border-linebg px-4 py-3 text-left font-medium text-black1'>Total</th>
-                <td className='border border-linebg px-4 py-3'>389.99 $</td>
-              </tr>
-            </tbody>
-          </table>
-         {/* -----------Table----------- */}
+
+         
           <div className='mt-8 max-w-[1100px] border border-linebg p-6'>
             <label className='flex items-center gap-2 text-sm text-black1'>
               <input type='radio' name='payment-method' defaultChecked />

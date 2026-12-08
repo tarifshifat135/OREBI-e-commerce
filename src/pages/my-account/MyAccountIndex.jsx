@@ -1,13 +1,15 @@
 import React from 'react'
-import { Link } from 'react-router'
+import { useOutletContext } from 'react-router'
 import Paragraph from '../../components/ui/Paragraph'
 
 const MyAccountIndex = () => {
+  const { onLogoutClick } = useOutletContext()
+
   return (
     <div className='text-grey1'>
       <p className='text-base'>
         Hello admin (not admin?{' '}
-        <Link to='/login' className='text-black1 hover:underline'>Log out</Link>)
+        <button type='button' onClick={onLogoutClick} className='text-black1 hover:underline'>Log out</button>)
       </p>
       <Paragraph
         className='mt-3 max-w-[900px]'
